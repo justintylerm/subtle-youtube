@@ -12,9 +12,9 @@
   <img src="assets/demo.gif" alt="Subtle for YouTube Chrome extension switching between Grid, List, and Default modes on the desktop YouTube Subscriptions feed" width="800">
 </p>
 
-Subtle for YouTube is a lightweight, open-source Chrome extension for the **desktop YouTube Subscriptions feed**. It adds three native-looking layouts and a focused set of controls directly to YouTube's interface.
+Subtle for YouTube is a lightweight, open-source Chrome extension for the **desktop YouTube Subscriptions and Home feeds**. It adds three native-looking layouts and a focused set of controls directly to YouTube's interface.
 
-Subtle works only on [`youtube.com/feed/subscriptions`](https://www.youtube.com/feed/subscriptions). The YouTube home page, player, search, and channel pages stay unchanged.
+Subtle works on [`youtube.com/feed/subscriptions`](https://www.youtube.com/feed/subscriptions) and on the YouTube home page. The player, search, and channel pages stay unchanged.
 
 ## Three feed modes
 
@@ -28,7 +28,7 @@ A compact, title-first feed for scanning more uploads at once. It removes thumbn
 
 ### Default view
 
-YouTube's original desktop Subscriptions layout. Switch back at any time without reloading the page.
+YouTube's original desktop layout. Switch back at any time without reloading the page.
 
 ## Focus controls
 
@@ -50,7 +50,7 @@ Grid view can be tailored to show only the information you care about.
 
 ### Grayscale mode
 
-Use the half-tone circle in YouTube's header to desaturate the Subscriptions page. Grayscale mode quiets colorful thumbnails and previews with one click, and it works independently of the selected feed layout.
+Use the half-tone circle in YouTube's header to desaturate the Subscriptions and Home pages. Grayscale mode quiets colorful thumbnails and previews with one click, and it works independently of the selected feed layout.
 
 ## Designed to disappear
 
@@ -76,7 +76,7 @@ Read the full [privacy policy](PRIVACY.md).
 ## Browser and page support
 
 - Google Chrome and Chromium-based desktop browsers
-- YouTube's desktop Subscriptions page only
+- YouTube's desktop Subscriptions and Home pages only
 - Chrome Manifest V3
 
 YouTube changes its page structure regularly. If something looks wrong, open an [issue](https://github.com/justintylerm/subtle-youtube/issues) with your browser version and a screenshot.

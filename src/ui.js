@@ -686,8 +686,9 @@
   }
 
   // Called by content.js on every page transition. Toggles the `yls-on-subs`
-  // class that gates all mode-specific CSS so styles can't leak off the subs
-  // page. Also starts / stops the per-card observer.
+  // class that gates all mode-specific CSS so styles can't leak off the two
+  // feeds, Subscriptions and Home (the class keeps its older name). Also
+  // starts / stops the per-card observer.
   function syncResponsiveState() {
     const mobile = state.mobileQuery?.matches === true;
     const customFeedActive = state.onSubsRequested && !mobile;

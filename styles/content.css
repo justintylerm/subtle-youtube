@@ -191,6 +191,16 @@ html.yls-on-subs.yls-minimal-mode ytd-browse:is([page-subtype="subscriptions"], 
   display: none !important;
 }
 
+/* Home sizes its frosted header to cover the chip bar. With the bar hidden,
+   the extra height would blur the top of the first row, so trim it back to
+   the masthead. */
+html.yls-on-subs.yls-clean-mode #frosted-glass.with-chipbar,
+html.yls-on-subs.yls-clean-mode #frosted-glass.loading-with-chipbar,
+html.yls-on-subs.yls-minimal-mode #frosted-glass.with-chipbar,
+html.yls-on-subs.yls-minimal-mode #frosted-glass.loading-with-chipbar {
+  height: 56px !important;
+}
+
 /* Shelves: Shorts reel, mixed shelves, "Recent posts", etc. */
 html.yls-on-subs.yls-clean-mode ytd-browse:is([page-subtype="subscriptions"], [page-subtype="home"]) ytd-rich-section-renderer,
 html.yls-on-subs.yls-clean-mode ytd-browse:is([page-subtype="subscriptions"], [page-subtype="home"]) ytd-rich-shelf-renderer,
