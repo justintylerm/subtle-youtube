@@ -15,7 +15,7 @@ The project intentionally has no build step or runtime dependencies. JavaScript,
 ## Pull requests
 
 - Keep changes focused and explain the user-facing reason.
-- Test Grid, List, and Default views on the desktop Subscriptions page.
+- Test Grid, List, and Default views on the desktop Subscriptions and Home pages.
 - Confirm the browser console has no new extension errors.
 - Do not add analytics, trackers, or remote code.
 - Include before/after screenshots for visual changes when possible.

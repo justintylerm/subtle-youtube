@@ -179,9 +179,9 @@ html.yls-on-subs.yls-minimal-mode ytd-guide-entry-renderer .guide-newness-dot {
 /* ===========================================================================
    Clean + Minimal shared hiding
    ===========================================================================
-   Hide filter chips, Shorts shelves, "Show more" continuation, and any other
-   non-video shelves on the subs page. Keep only ytd-rich-item-renderer grid
-   items (individual videos). */
+   Hide filter chips, Shorts shelves, and any other non-video shelves on the
+   two feeds. Keep only ytd-rich-item-renderer grid items (individual
+   videos). */
 
 /* Chip bar + page header fluff */
 html.yls-on-subs.yls-clean-mode ytd-browse:is([page-subtype="subscriptions"], [page-subtype="home"]) ytd-feed-filter-chip-bar-renderer,
@@ -189,6 +189,16 @@ html.yls-on-subs.yls-clean-mode ytd-browse:is([page-subtype="subscriptions"], [p
 html.yls-on-subs.yls-minimal-mode ytd-browse:is([page-subtype="subscriptions"], [page-subtype="home"]) ytd-feed-filter-chip-bar-renderer,
 html.yls-on-subs.yls-minimal-mode ytd-browse:is([page-subtype="subscriptions"], [page-subtype="home"]) #header.ytd-rich-grid-renderer {
   display: none !important;
+}
+
+/* Home sizes its frosted header to cover the chip bar. With the bar hidden,
+   the extra height would blur the top of the first row, so trim it back to
+   the masthead. */
+html.yls-on-subs.yls-clean-mode #frosted-glass.with-chipbar,
+html.yls-on-subs.yls-clean-mode #frosted-glass.loading-with-chipbar,
+html.yls-on-subs.yls-minimal-mode #frosted-glass.with-chipbar,
+html.yls-on-subs.yls-minimal-mode #frosted-glass.loading-with-chipbar {
+  height: 56px !important;
 }
 
 /* Shelves: Shorts reel, mixed shelves, "Recent posts", etc. */
@@ -203,10 +213,16 @@ html.yls-on-subs.yls-minimal-mode ytd-browse:is([page-subtype="subscriptions"], 
   display: none !important;
 }
 
-/* Continuation ("Show more") spinner/button */
+/* Continuation ("Show more") spinner/button. YouTube loads the next batch
+   only when this element scrolls into view, so it keeps its box, on a row of
+   its own. Only the placeholder cards inside it are hidden. */
 html.yls-on-subs.yls-clean-mode ytd-browse:is([page-subtype="subscriptions"], [page-subtype="home"]) ytd-continuation-item-renderer,
 html.yls-on-subs.yls-minimal-mode ytd-browse:is([page-subtype="subscriptions"], [page-subtype="home"]) ytd-continuation-item-renderer {
-  display: none !important;
+  grid-column: 1 / -1 !important;
+}
+html.yls-on-subs.yls-clean-mode ytd-browse:is([page-subtype="subscriptions"], [page-subtype="home"]) ytd-continuation-item-renderer > *,
+html.yls-on-subs.yls-minimal-mode ytd-browse:is([page-subtype="subscriptions"], [page-subtype="home"]) ytd-continuation-item-renderer > * {
+  visibility: hidden !important;
 }
 
 /* Also hide rich-items that are Shorts (some YouTube builds use rich-items
@@ -344,7 +360,10 @@ html.yls-on-subs.yls-minimal-mode ytd-rich-item-renderer #metadata-line span:nth
 /* ---- Clean mode: kill all card hover affordances ----
    No inline-player scrubbing, no hover overlays, no animated-GIF previews,
    no Watch-Later / Queue chips, no "keep hovering to play" hint, no kebab
-   menu, no thumbnail zoom transform, no progress bar. Static cards only. */
+   menu, no thumbnail zoom transform, no progress bar. Static cards only.
+   The preview loader is hidden as a whole: its box sits over the hovered
+   thumbnail and takes clicks even when the preview inside it is hidden. */
+html.yls-on-subs.yls-clean-mode.yls-grid-disable-hover ytd-video-preview-loader,
 html.yls-on-subs.yls-clean-mode.yls-grid-disable-hover ytd-video-preview,
 html.yls-on-subs.yls-clean-mode.yls-grid-disable-hover ytd-moving-thumbnail-renderer,
 html.yls-on-subs.yls-clean-mode.yls-grid-disable-hover yt-inline-player-view-model,

@@ -1,9 +1,12 @@
-// content.js — mount and activate the extension only on subscriptions.
+// content.js — mount and activate the extension only on the two feeds it
+// restyles: Subscriptions and Home.
 (() => {
   const ns = (window.__YLS = window.__YLS || {});
 
-  function isSubscriptionsPage() {
-    return location.pathname === "/feed/subscriptions";
+  const FEED_PATHS = new Set(["/feed/subscriptions", "/"]);
+
+  function isFeedPage() {
+    return FEED_PATHS.has(location.pathname);
   }
 
   // Anchor into YouTube's masthead (top nav) so our controls sit next to the
@@ -43,7 +46,7 @@
   }
 
   function syncForCurrentPage() {
-    if (!isSubscriptionsPage()) {
+    if (!isFeedPage()) {
       ns.ui.unmount();
       document.documentElement.classList.remove("yls-grayscale");
       return;

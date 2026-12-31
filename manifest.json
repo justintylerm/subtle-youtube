@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Subtle for YouTube",
   "version": "0.5.9",
-  "description": "A minimal, native-feeling desktop YouTube Subscriptions feed with Grid, List, and Default views plus distraction controls.",
+  "description": "Minimal, native-feeling desktop YouTube Subscriptions and Home feeds with Grid, List, and Default views plus distraction controls.",
   "permissions": ["storage"],
   "host_permissions": ["https://www.youtube.com/*"],
   "content_scripts": [

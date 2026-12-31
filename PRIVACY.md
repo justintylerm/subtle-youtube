@@ -14,7 +14,7 @@ The extension uses Chrome's `storage` permission only to remember display prefer
 
 ## Site access
 
-Access to `https://www.youtube.com/*` is used only to change the visual presentation of the YouTube Subscriptions page. The extension does not authenticate with Google or YouTube and does not make requests to a developer-controlled server.
+Access to `https://www.youtube.com/*` is used only to change the visual presentation of the YouTube Subscriptions and Home pages. The extension does not authenticate with Google or YouTube and does not make requests to a developer-controlled server.
 
 ## Changes
 

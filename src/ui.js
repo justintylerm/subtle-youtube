@@ -182,26 +182,19 @@
     const rows = card.querySelectorAll(".ytContentMetadataViewModelMetadataRow");
     let foundModernChannelRow = false;
 
-    // Current single-row format: channel · [▶] views · time. Credited
-    // channels are the text parts BEFORE the views (leading-icon) part —
-    // solo uploads have exactly one; collaborations render one part per
-    // channel ("Chan A", "and Chan B") or a collapsed "and N more" part.
+    // Current single-row format: channel · [▶] views · time. The text parts
+    // before the leading icon are the channel credit. A solo upload has one
+    // part, linked to the channel. A collaboration has unlinked text, either
+    // one part per channel or a single "Chan A and Chan B" / "and N more" part.
     for (const row of rows) {
       if (!row.querySelector(".ytContentMetadataViewModelLeadingIcon")) continue;
-      const rowText = (row.textContent || "").replace(/\s+/g, " ").trim();
-      const rowLabel = row.getAttribute("aria-label") || "";
-      if (
-        /\band\s+\d+\s+more\b/i.test(rowText) ||
-        /\band\s+\d+\s+more\b/i.test(rowLabel)
-      ) {
-        return true;
-      }
-      let channelParts = 0;
+      const channelParts = [];
       for (const child of row.children) {
         if (child.classList.contains("ytContentMetadataViewModelLeadingIcon")) break;
-        if (child.matches("span.ytAttributedStringHost")) channelParts++;
+        if (child.matches("span.ytAttributedStringHost")) channelParts.push(child);
       }
-      if (channelParts >= 1) return channelParts >= 2;
+      if (channelParts.length === 0) continue;
+      return channelParts.length >= 2 || !channelParts[0].querySelector("a");
     }
 
     for (const row of rows) {
@@ -693,8 +686,9 @@
   }
 
   // Called by content.js on every page transition. Toggles the `yls-on-subs`
-  // class that gates all mode-specific CSS so styles can't leak off the subs
-  // page. Also starts / stops the per-card observer.
+  // class that gates all mode-specific CSS so styles can't leak off the two
+  // feeds, Subscriptions and Home (the class keeps its older name). Also
+  // starts / stops the per-card observer.
   function syncResponsiveState() {
     const mobile = state.mobileQuery?.matches === true;
     const customFeedActive = state.onSubsRequested && !mobile;
