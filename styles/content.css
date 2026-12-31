@@ -213,10 +213,24 @@ html.yls-on-subs.yls-minimal-mode ytd-browse:is([page-subtype="subscriptions"], 
   display: none !important;
 }
 
-/* Continuation ("Show more") spinner/button */
-html.yls-on-subs.yls-clean-mode ytd-browse:is([page-subtype="subscriptions"], [page-subtype="home"]) ytd-continuation-item-renderer,
-html.yls-on-subs.yls-minimal-mode ytd-browse:is([page-subtype="subscriptions"], [page-subtype="home"]) ytd-continuation-item-renderer {
+/* Continuation ("Show more") spinner/button. YouTube loads the next batch
+   only when this element scrolls into view, so hiding it ends the feed after
+   the first batch. Subscriptions stays finite. Home keeps the element and
+   keeps loading. */
+html.yls-on-subs.yls-clean-mode ytd-browse[page-subtype="subscriptions"] ytd-continuation-item-renderer,
+html.yls-on-subs.yls-minimal-mode ytd-browse[page-subtype="subscriptions"] ytd-continuation-item-renderer {
   display: none !important;
+}
+
+/* On Home the element keeps its own box, on a row of its own, so it can
+   scroll into view. Only the placeholder cards inside it are hidden. */
+html.yls-on-subs.yls-clean-mode ytd-browse[page-subtype="home"] ytd-continuation-item-renderer,
+html.yls-on-subs.yls-minimal-mode ytd-browse[page-subtype="home"] ytd-continuation-item-renderer {
+  grid-column: 1 / -1 !important;
+}
+html.yls-on-subs.yls-clean-mode ytd-browse[page-subtype="home"] ytd-continuation-item-renderer > *,
+html.yls-on-subs.yls-minimal-mode ytd-browse[page-subtype="home"] ytd-continuation-item-renderer > * {
+  visibility: hidden !important;
 }
 
 /* Also hide rich-items that are Shorts (some YouTube builds use rich-items
