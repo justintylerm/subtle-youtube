@@ -344,7 +344,10 @@ html.yls-on-subs.yls-minimal-mode ytd-rich-item-renderer #metadata-line span:nth
 /* ---- Clean mode: kill all card hover affordances ----
    No inline-player scrubbing, no hover overlays, no animated-GIF previews,
    no Watch-Later / Queue chips, no "keep hovering to play" hint, no kebab
-   menu, no thumbnail zoom transform, no progress bar. Static cards only. */
+   menu, no thumbnail zoom transform, no progress bar. Static cards only.
+   The preview loader is hidden as a whole: its box sits over the hovered
+   thumbnail and takes clicks even when the preview inside it is hidden. */
+html.yls-on-subs.yls-clean-mode.yls-grid-disable-hover ytd-video-preview-loader,
 html.yls-on-subs.yls-clean-mode.yls-grid-disable-hover ytd-video-preview,
 html.yls-on-subs.yls-clean-mode.yls-grid-disable-hover ytd-moving-thumbnail-renderer,
 html.yls-on-subs.yls-clean-mode.yls-grid-disable-hover yt-inline-player-view-model,
