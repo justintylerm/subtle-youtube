@@ -21,3 +21,7 @@ The project intentionally has no build step or runtime dependencies. JavaScript,
 - Include before/after screenshots for visual changes when possible.
 
 YouTube frequently changes its DOM. Prefer selectors that support both current view-model markup and the older Polymer elements already handled in the codebase.
+
+## License
+
+Subtle for YouTube uses the [MIT License](LICENSE). When you open a pull request, you agree to license your contribution under the same terms.
