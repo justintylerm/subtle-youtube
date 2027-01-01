@@ -7,6 +7,7 @@
     hideCollaborations: true,
     hideLiveStreams: true,
     hideVerifiedBadges: true,
+    dimWatched: true,
   };
   const classNames = {
     hideAvatars: "yls-grid-hide-avatars",
@@ -15,6 +16,7 @@
     hideCollaborations: "yls-grid-hide-collaborations",
     hideLiveStreams: "yls-grid-hide-live-streams",
     hideVerifiedBadges: "yls-grid-hide-verified-badges",
+    dimWatched: "yls-grid-dim-watched",
   };
 
   function apply(settings) {

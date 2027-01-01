@@ -395,6 +395,12 @@ html.yls-on-subs.yls-clean-mode.yls-grid-disable-hover ytd-rich-item-renderer:ho
   scale: 1 !important;
 }
 
+/* YouTube sets the inline width of the resume bar's segment to the share of
+   the video already played. */
+html.yls-on-subs.yls-clean-mode.yls-grid-dim-watched ytd-rich-item-renderer:has(.ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment:is([style*="width: 100%"], [style*="width: 9"], [style*="width: 8"], [style*="width: 7"]):not([style*="width: 9%"], [style*="width: 8%"], [style*="width: 7%"])) {
+  opacity: 0.35 !important;
+}
+
 /* Lock the title color to primary text regardless of hover state anywhere
    in the card chain. */
 html.yls-on-subs.yls-clean-mode.yls-grid-disable-hover ytd-rich-item-renderer a.ytLockupMetadataViewModelTitle,
