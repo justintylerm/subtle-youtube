@@ -7,6 +7,7 @@
     hideCollaborations: true,
     hideLiveStreams: true,
     hideVerifiedBadges: true,
+    dimWatched: true,
   };
   const labels = {
     hideAvatars: "Hide channel avatars",
@@ -15,6 +16,7 @@
     hideCollaborations: "Hide multi-creator uploads",
     hideLiveStreams: "Hide livestreams",
     hideVerifiedBadges: "Hide verified badges",
+    dimWatched: "Dim watched videos",
   };
   const container = document.getElementById("settings");
   let settings = { ...defaults };

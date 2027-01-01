@@ -43,6 +43,7 @@ Grid view can be tailored to show only the information you care about.
 - Hide channel avatars, view counts, view icons, and verified badges
 - Hide multi-creator and collaboration uploads
 - Disable autoplay thumbnail previews
+- Dim videos you have already watched
 
 <p align="center">
   <img src="assets/grid-settings.jpg" alt="Subtle for YouTube Grid settings for hiding avatars, view counts, autoplay previews, multi-creator uploads, livestreams, and verified badges" width="318">
